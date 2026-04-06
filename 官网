@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>星核科技 | Prometheus 普罗米修斯</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background: #0b0f1a;
+            color: #fff;
+            min-height: 100vh;
+        }
+        .container {
+            width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid #222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4a9eff;
+        }
+        nav a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 16px;
+        }
+        nav a:hover {
+            color: #4a9eff;
+        }
+        .banner {
+            height: 500px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://pic.616pic.com/photo_origin/0/95/95028.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .banner h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        .banner p {
+            font-size: 18px;
+            color: #aaa;
+            max-width: 700px;
+        }
+        .count {
+            color: #4a9eff;
+            font-weight: bold;
+        }
+        .section {
+            padding: 60px 0;
+            text-align: center;
+        }
+        .section h2 {
+            font-size: 32px;
+            margin-bottom: 40px;
+        }
+        .team {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        .member {
+            text-align: center;
+        }
+        .member .name {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+        .member .del {
+            text-decoration: line-through;
+            color: #888;
+        }
+        .contact {
+            background: #111623;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .contact p {
+            font-size: 16px;
+            color: #ccc;
+            margin: 10px 0;
+        }
+        footer {
+            padding: 20px;
+            text-align: center;
+            background: #000;
+            color: #666;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 下方是 ARG 隐藏线索：查看网页源代码可见 -->
+<!-- 密码提示：琴在图书馆三楼，树在大厦楼下，密码是他的生日 -->
+<!-- 凯撒密码 偏移3位：srb lq wkh oleudub wklug ioorru, wuhh lq wkh exloglqj grzqvwdluv, sdvvzrug lv klv eluwkgb -->
+
+<div class="container">
+    <header>
+        <div class="logo">星核科技</div>
+        <nav>
+            <a href="#">首页</a>
+            <a href="#">项目介绍</a>
+            <a href="#">关于我们</a>
+            <a href="#">联系我们</a>
+        </nav>
+    </header>
+
+    <div class="banner">
+        <div>
+            <h1>普罗米修斯 Prometheus</h1>
+            <p>下一代通用人工智能，重新定义智慧与未来</p>
+            <p style="margin-top:30px;">全球发布会倒计时：<span class="count">37 天</span></p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>核心研发团队</h2>
+        <div class="team">
+            <div class="member">
+                <div class="name">赵宏远 — 项目总监</div>
+            </div>
+            <div class="member">
+                <div class="name del">陈景明 — 首席研究员</div>
+                <div style="color:#888; font-size:14px;">已离职</div>
+            </div>
+            <div class="member">
+                <div class="name">林晚 — 公关总监</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact">
+        <h3>联系我们</h3>
+        <p>客服电话：400-888-0490</p>
+        <p>公司地址：市中心CBD星核大厦18层</p>
+        <p>线上宣讲会会议码：PH20490701</p>
+    </div>
+</div>
+
+<footer>
+    星核科技 © 2049 All Rights Reserved
+</footer>
+
+</body>
+</html>
