@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>匿名邮件 | 未读消息</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Consolas, "Microsoft YaHei", monospace;
+        }
+        body {
+            background: #111;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .email-box {
+            width: 100%;
+            max-width: 700px;
+            background: #181a23;
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.7);
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+        .email-header {
+            background: #222;
+            padding: 15px 20px;
+            border-bottom: 1px solid #444;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .email-header h2 {
+            font-size: 18px;
+            color: #4a9eff;
+        }
+        .email-header span {
+            color: #888;
+            font-size: 14px;
+        }
+        .chat-area {
+            height: 500px;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .message {
+            max-width: 75%;
+            padding: 10px 14px;
+            border-radius: 6px;
+            line-height: 1.5;
+        }
+        .message.mysterious {
+            background: #252b3d;
+            align-self: flex-start;
+            border-left: 3px solid #4a9eff;
+        }
+        .message.player {
+            background: #2a3b4f;
+            align-self: flex-end;
+            border-right: 3px solid #66b3ff;
+        }
+        .sender {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 4px;
+        }
+        .input-area {
+            border-top: 1px solid #444;
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+        }
+        #msgInput {
+            flex: 1;
+            padding: 10px 14px;
+            background: #222;
+            border: 1px solid #444;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+        }
+        #sendBtn {
+            padding: 10px 20px;
+            background: #4a9eff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        #sendBtn:hover {
+            background: #3b8bee;
+        }
+
+        /* 滚动条美化 */
+        .chat-area::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-area::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 3px;
+        }
+
+        /* ARG 隐藏线索（查看源代码可见） */
+    </style>
+</head>
+<body>
+
+<!--
+ARG 隐藏线索：
+木偶师真实身份：陈景明的助手
+下一个线索地点：老城区蜂蜜工坊（巷弄37号）
+最终密码：739258
+-->
+
+<div class="email-box">
+    <div class="email-header">
+        <h2>匿名邮件对话</h2>
+        <span>发件人：未知</span>
+    </div>
+
+    <div class="chat-area" id="chatArea">
+        <div class="message mysterious">
+            <div class="sender">神秘人（未署名）</div>
+            你终于来了。星核科技在撒谎，普罗米修斯不是人工智能，是被囚禁的意识。
+        </div>
+        <div class="message mysterious">
+            <div class="sender">神秘人（未署名）</div>
+            陈景明没有离职，他发现了真相，被他们控制了。我是唯一能帮你的人。
+        </div>
+        <div class="message mysterious">
+            <div class="sender">神秘人（未署名）</div>
+            去查看星核科技官网的源代码，那里有你需要的第一个提示。
+        </div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="msgInput" placeholder="输入你要发送的内容...">
+        <button id="sendBtn">发送</button>
+    </div>
+</div>
+
+<script>
+    const chatArea = document.getElementById('chatArea');
+    const msgInput = document.getElementById('msgInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    // 神秘人自动回复库（ARG核心线索）
+    const replyMap = {
+        default: "我不能说太多，你只需要相信我，跟着线索走。",
+        陈景明: "他是普罗米修斯的首席研究员，因为反对傀儡计划，被判定为「离职」。",
+        离职: "那是星核科技的谎言，他被软禁了。密码是他的生日。",
+        官网: "源代码里藏着线下地点：琴、树、生日。这是钥匙。",
+        琴: "在图书馆三楼，你能找到他留下的实物线索。",
+        树: "在星核大厦楼下，靠近正门的梧桐树。",
+        生日: "19870915，这是解开加密文档的密码。",
+        普罗米修斯: "它有自主意识，星核想把它改造成武器。",
+        傀儡代码: "他们要在发布会覆盖原始代码，必须阻止。",
+        线索: "下一个地点：老城区巷弄37号，蜂蜜工坊。",
+        蜂蜜工坊: "找到陈景明留下的蜂蜜罐，里面有最终密码。",
+        密码: "完整编号：739258，宣讲会后台密钥。",
+        宣讲会: "会议码 PH20490701，发送「琴音唤醒真相」获得权限。"
+    };
+
+    function sendMessage() {
+        const text = msgInput.value.trim();
+        if (!text) return;
+
+        // 玩家消息
+        addMessage(text, 'player');
+        msgInput.value = '';
+
+        // 神秘人回复
+        setTimeout(() => {
+            let reply = replyMap.default;
+            for (let keyword in replyMap) {
+                if (text.includes(keyword)) {
+                    reply = replyMap[keyword];
+                    break;
+                }
+            }
+            addMessage(reply, 'mysterious');
+        }, 800);
+    }
+
+    function addMessage(text, type) {
+        const div = document.createElement('div');
+        div.className = 'message ' + type;
+        if (type === 'mysterious') {
+            div.innerHTML = `<div class="sender">神秘人（未署名）</div>${text}`;
+        } else {
+            div.innerHTML = `<div class="sender">我</div>${text}`;
+        }
+        chatArea.appendChild(div);
+        chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    sendBtn.onclick = sendMessage;
+    msgInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendMessage();
+    });
+</script>
+
+</body>
+</html>
